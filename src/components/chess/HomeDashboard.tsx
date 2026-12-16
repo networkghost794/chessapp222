@@ -128,7 +128,7 @@ export function HomeDashboard({
       <section className="rounded-lg bg-card border border-border/60">
         <div className="p-5 md:p-6 flex flex-col sm:flex-row gap-5">
           <div className="evt-avatar relative shrink-0">
-            <div className="w-28 h-28 md:w-36 md:h-36 rounded-md bg-secondary grid place-items-center overflow-hidden ring-1 ring-border">
+            <div className="w-20 h-20 sm:w-28 sm:h-28 md:w-36 md:h-36 rounded-md bg-secondary grid place-items-center overflow-hidden ring-1 ring-border">
               {profile.avatar_url ? (
                 <img
                   src={profile.avatar_url}
@@ -142,7 +142,7 @@ export function HomeDashboard({
             <EventHat />
           </div>
           <div className="flex-1 min-w-0 flex flex-col">
-            <div className="flex items-start justify-between gap-3">
+            <div className="flex flex-col sm:flex-row items-start justify-between gap-2 sm:gap-3">
               <div className="flex items-center gap-2 flex-wrap min-w-0">
                 <TitleBadge title={profile.title_badge} size="lg" />
                 <h1 className="text-2xl font-extrabold tracking-tight truncate">

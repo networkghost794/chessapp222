@@ -51,7 +51,7 @@ export function TimeControlPicker({ compact = false }: { compact?: boolean }) {
         <span className="font-mono font-semibold text-foreground">{activeTc.label}</span>
       </div>
 
-      <div className={cn("grid gap-1", compact ? "grid-cols-3" : "grid-cols-5")}>
+      <div className={cn("grid gap-1", compact ? "grid-cols-3" : "grid-cols-3 sm:grid-cols-5")}>
         {TIME_CONTROL_PRESETS.map((tc) => {
           const isSelected = activeTc.id === tc.id;
           return (

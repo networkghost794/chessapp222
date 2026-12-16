@@ -84,7 +84,7 @@ export function PlayBotsPanel({
   const ident = active ? botDisplayIdentity(active, immersive) : null;
 
   return (
-    <div className="flex flex-col rounded-lg bg-card border border-border/60 overflow-hidden h-full max-h-[calc(100vh-3rem)]">
+    <div className="bot-picker flex flex-col rounded-lg bg-card border border-border/60 overflow-hidden h-full md:max-h-[calc(100dvh-5rem)]">
       <div className="flex items-center justify-center gap-2 py-3 border-b border-border/60 bg-secondary/30">
         <BotIcon className="w-5 h-5 text-primary" />
         <span className="font-extrabold">{label(ui, "playBots.title")}</span>
@@ -190,7 +190,7 @@ export function PlayBotsPanel({
               </button>
               {isOpen && (
                 <div
-                  className="grid gap-2 px-3 pb-3"
+                  className="bot-picker-grid grid gap-2 px-3 pb-3"
                   style={{ gridTemplateColumns: `repeat(${ui.gridColumns}, minmax(0, 1fr))` }}
                 >
                   {list.length === 0 && (
@@ -266,7 +266,7 @@ export function PlayBotsPanel({
                               e.stopPropagation();
                               if (confirm(`Delete ${b.name}?`)) deleteBot(b.id);
                             }}
-                            className="absolute top-0.5 right-0.5 hidden group-hover:grid place-items-center h-5 w-5 rounded bg-background/80"
+                            className="absolute top-0.5 right-0.5 grid [@media(hover:hover)]:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 place-items-center h-5 w-5 rounded bg-background/80"
                           >
                             <Trash2 className="w-3 h-3" />
                           </span>

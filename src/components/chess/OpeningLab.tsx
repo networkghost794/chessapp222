@@ -462,7 +462,7 @@ export function OpeningLab({
               </div>
             </div>
             <select
-              className="h-8 rounded-md bg-background border border-border px-3 text-xs min-w-[230px]"
+              className="h-8 rounded-md bg-background border border-border px-3 text-xs w-full sm:w-auto min-w-0 max-w-full"
               value={botId}
               onChange={(e) => {
                 autoLoadedRef.current = "";
@@ -597,7 +597,7 @@ export function OpeningLab({
               </div>
             </div>
 
-            <div className="grid gap-4 lg:grid-cols-[330px_1fr]">
+            <div className="grid gap-4 lg:grid-cols-[330px_minmax(0,1fr)]">
               <div className="space-y-3 bg-background/60 border border-border p-3.5 rounded-xl">
                 <MiniBoard fen={editorFen} flipped={perspective === "b"} />
                 <div className="flex gap-2">
@@ -737,7 +737,7 @@ export function OpeningLab({
       </section>
 
       {/* PGN Book Builder & Style DNA */}
-      <div className="grid gap-4 lg:grid-cols-[300px_1fr_340px]">
+      <div className="grid gap-4 xl:grid-cols-[280px_minmax(0,1fr)_300px]">
         {/* 1. Import & filters */}
         <section className="rounded-xl border border-border bg-card p-4 space-y-3">
           <h3 className="text-sm font-bold flex items-center gap-2">
@@ -867,7 +867,7 @@ export function OpeningLab({
               Import a PGN and compile to explore what the player plays.
             </p>
           ) : (
-            <div className="grid gap-4 md:grid-cols-[320px_1fr]">
+            <div className="grid gap-4 xl:grid-cols-[320px_minmax(0,1fr)]">
               <div className="space-y-2">
                 <MiniBoard fen={fen} />
                 <div className="flex gap-2">

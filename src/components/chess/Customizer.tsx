@@ -201,7 +201,7 @@ export function Customizer() {
         </div>
 
         {/* Add New Column Form */}
-        <div className="flex items-center gap-2 p-3 rounded-lg border border-warning/30 bg-warning/5">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-3 rounded-lg border border-warning/30 bg-warning/5">
           <Input
             value={newColName}
             onChange={(e) => setNewColName(e.target.value)}
@@ -228,9 +228,9 @@ export function Customizer() {
             return (
               <div
                 key={c}
-                className="flex items-center gap-2 p-2 rounded-lg border border-border bg-secondary/20 hover:border-border/80 transition"
+                className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-2 rounded-lg border border-border bg-secondary/20 hover:border-border/80 transition"
               >
-                <div className="flex-1 flex items-center gap-2">
+                <div className="flex-1 flex flex-wrap sm:flex-nowrap items-center gap-2">
                   <Input
                     value={draft.tierLabels[c] ?? ""}
                     placeholder={defLabel(c, draft.customTiers)}
@@ -455,7 +455,7 @@ export function Customizer() {
       </section>
 
       {/* Global Save Button */}
-      <div className="sticky bottom-4 z-20 flex items-center justify-between p-4 rounded-xl border border-primary/40 bg-card/90 backdrop-blur shadow-lg">
+      <div className="sticky bottom-4 z-20 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 justify-between p-4 rounded-xl border border-primary/40 bg-card/90 backdrop-blur shadow-lg">
         <div>
           <div className="text-xs font-bold text-foreground">Publish UI Customization</div>
           <div className="text-[10px] text-muted-foreground">

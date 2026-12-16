@@ -6,6 +6,7 @@ import { GameOverModal } from "./GameOverModal";
 import { PlayBotsPanel } from "./PlayBotsPanel";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import {
@@ -32,6 +33,7 @@ import {
   Search,
   Hand,
   Timer,
+  Menu,
 } from "lucide-react";
 import { UserSearchDialog } from "./UserSearchDialog";
 import { UpdateLogButton } from "./UpdateLogButton";
@@ -296,6 +298,7 @@ export function ChessApp() {
   }, []);
 
   // Navigation modes
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [mode, setMode] = useState<AppMode>("home");
   const [sidebar, setSidebar] = useState<SidebarKey>("home");
   const [vsOverlay, setVsOverlay] = useState(false);
@@ -677,7 +680,11 @@ export function ChessApp() {
     }
 
     const matchRes = userField === "wins" ? "win" : userField === "losses" ? "loss" : "draw";
-    supabase.rpc("record_user_match_result", { _result: matchRes }).then(({ error }) => {
+    // Legacy endpoint is not in the generated schema; preserve its existing error handling.
+    const recordMatch = supabase.rpc.bind(supabase) as unknown as (
+      name: "record_user_match_result", args: { _result: "win" | "loss" | "draw" },
+    ) => PromiseLike<{ error: { message: string } | null }>;
+    recordMatch("record_user_match_result", { _result: matchRes }).then(({ error }) => {
       if (!error) refreshProfile();
     });
 
@@ -806,16 +813,13 @@ export function ChessApp() {
     },
   ];
 
-  return (
-    <div className="min-h-screen w-full flex overflow-x-hidden">
-      <EventDecor />
-      {/* Sidebar */}
-      <aside className="w-16 md:w-56 shrink-0 border-r border-border bg-card/40 flex flex-col">
+  const navigation = (
+    <>
         <div className="px-3 md:px-4 py-4 flex items-center gap-2 border-b border-border">
           <div className="w-8 h-8 rounded-md bg-primary/15 grid place-items-center ring-1 ring-primary/30">
             <span className="text-primary text-base font-black">♞</span>
           </div>
-          <div className="hidden md:block">
+          <div className="block">
             <div className="text-sm font-bold leading-tight">BotBoard</div>
             <div className="text-[10px] text-muted-foreground">Chess Arena</div>
           </div>
@@ -840,7 +844,12 @@ export function ChessApp() {
             const content = (
               <button
                 key={idx}
-                onClick={item.onClick}
+                aria-label={item.label}
+                aria-current={active ? "page" : undefined}
+                onClick={() => {
+                  item.onClick?.();
+                  setMobileNavOpen(false);
+                }}
                 className={cn(
                   "w-full flex items-center gap-3 px-2 md:px-3 py-2 rounded-md text-left text-sm transition-colors",
                   active
@@ -849,18 +858,13 @@ export function ChessApp() {
                 )}
               >
                 <Icon className="w-4 h-4 shrink-0" />
-                <span className="hidden md:inline">{item.label}</span>
+                <span className="inline">{item.label}</span>
               </button>
             );
             if (item.key === "updates") {
               return (
                 <div key={idx} className="px-0">
-                  <div className="md:hidden grid place-items-center py-1">
-                    <UpdateLogButton />
-                  </div>
-                  <div className="hidden md:block">
-                    <UpdateLogButton />
-                  </div>
+                  <UpdateLogButton />
                 </div>
               );
             }
@@ -873,18 +877,19 @@ export function ChessApp() {
             user?.email === "paulsaumure538@gmail.com") && (
             <Link
               to="/studio"
+              onClick={() => setMobileNavOpen(false)}
               className="w-full flex items-center gap-2 px-2 md:px-3 py-2 rounded-md text-xs font-semibold text-warning bg-warning/10 ring-1 ring-warning/30 hover:bg-warning/20"
             >
-              ⚡ <span className="hidden md:inline">Studio Mode</span>
+              ⚡ <span className="inline">Studio Mode</span>
             </Link>
           )}
           <Button
             variant="ghost"
             size="sm"
-            onClick={() => setBathroomOpen(true)}
+            onClick={() => { setBathroomOpen(true); setMobileNavOpen(false); }}
             className="w-full justify-start text-xs"
           >
-            🚽 <span className="hidden md:inline ml-1">Bathroom</span>
+            🚽 <span className="inline ml-1">Bathroom</span>
           </Button>
           <Button
             variant="ghost"
@@ -893,14 +898,38 @@ export function ChessApp() {
             className="w-full justify-start text-xs text-muted-foreground"
           >
             <LogOut className="w-3.5 h-3.5" />
-            <span className="hidden md:inline">Sign out</span>
+            <span className="inline">Sign out</span>
           </Button>
         </div>
+    </>
+  );
+
+  return (
+    <div className="app-surface min-h-dvh w-full flex">
+      <EventDecor />
+      <aside aria-label="Main navigation" className="hidden lg:flex sticky top-0 h-dvh w-56 shrink-0 border-r border-border bg-card/40 flex-col overflow-y-auto">
+        {navigation}
       </aside>
 
       {/* Main content area */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <main className="flex-1 px-3 md:px-6 py-3 md:py-4">
+        <header className="lg:hidden sticky top-0 z-40 flex items-center gap-3 border-b border-border bg-background/95 backdrop-blur px-3 py-2 app-mobile-header">
+          <Button variant="ghost" size="icon" aria-label="Open navigation" onClick={() => setMobileNavOpen(true)}>
+            <Menu className="h-5 w-5" />
+          </Button>
+          <span className="font-bold shrink-0">♞ BotBoard</span>
+          <span className="ml-auto min-w-0 truncate text-xs text-muted-foreground">
+            {navItems.find((item) => item.key === sidebar)?.label}
+          </span>
+        </header>
+        <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
+          <SheetContent side="left" className="w-[min(85vw,320px)] p-0 flex flex-col overflow-y-auto">
+            <SheetTitle className="sr-only">Navigation</SheetTitle>
+            <SheetDescription className="sr-only">Choose a BotBoard page or open your owner workspace.</SheetDescription>
+            {navigation}
+          </SheetContent>
+        </Sheet>
+        <main className="app-content flex-1 min-w-0 px-2 sm:px-4 lg:px-6 py-3 lg:py-4">
           {mode === "home" && profile && (
             <HomeDashboard
               profile={profile}
@@ -1117,7 +1146,7 @@ function HubView({
         "mx-auto grid gap-6",
         isTheater
           ? "max-w-[1600px] grid-cols-1"
-          : "max-w-[1400px] grid-cols-1 lg:grid-cols-[minmax(0,1fr)_420px]",
+          : "max-w-[1400px] grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(280px,340px)] xl:grid-cols-[minmax(0,1fr)_420px]",
       )}
     >
       {/* Left: board preview */}
@@ -1272,7 +1301,7 @@ function MatchView({
         "mx-auto grid gap-4 lg:gap-6 items-start",
         isTheater
           ? "max-w-[1600px] grid-cols-1"
-          : "max-w-[1400px] grid-cols-1 lg:grid-cols-[minmax(0,1fr)_380px]",
+          : "max-w-[1400px] grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(260px,300px)] xl:grid-cols-[minmax(0,1fr)_380px]",
       )}
     >
       {/* Left Column: Board + Opponent & Player bars */}

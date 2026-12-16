@@ -96,7 +96,7 @@ export function GameOverModal({
       )}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-[400px] rounded-xl bg-card text-card-foreground shadow-2xl ring-1 ring-border p-5 anim-modal-in"
+        className="relative w-full max-w-[400px] max-h-[calc(100dvh_-_2rem)] overflow-y-auto rounded-xl bg-card text-card-foreground shadow-2xl ring-1 ring-border p-5 anim-modal-in"
       >
         <button
           onClick={onClose}

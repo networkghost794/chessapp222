@@ -185,7 +185,7 @@ export async function saveActiveCycle(cycle: ChampionshipCycle | null) {
   try {
     await supabase.from("app_settings").upsert({
       key: STORAGE_KEY_CYCLE,
-      value: cycle as unknown as Json,
+      value: cycle as unknown as NonNullable<Json>,
       updated_at: new Date().toISOString(),
     });
   } catch (e) {
@@ -199,7 +199,7 @@ export async function saveReigningChampion(champ: ReigningChampion) {
   try {
     await supabase.from("app_settings").upsert({
       key: STORAGE_KEY_CHAMP,
-      value: champ as unknown as Json,
+      value: champ as unknown as NonNullable<Json>,
       updated_at: new Date().toISOString(),
     });
   } catch (e) {
@@ -213,7 +213,7 @@ export async function saveHallOfFame(hall: HallOfFameRecord[]) {
   try {
     await supabase.from("app_settings").upsert({
       key: STORAGE_KEY_HALL,
-      value: hall as unknown as Json,
+      value: hall as unknown as NonNullable<Json>,
       updated_at: new Date().toISOString(),
     });
   } catch (e) {

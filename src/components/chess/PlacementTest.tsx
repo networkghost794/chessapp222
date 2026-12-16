@@ -56,7 +56,11 @@ export function PlacementTest({ open }: { open: boolean }) {
     if (!user) return;
     const elo = next.reduce((a, b) => a + b, 0);
     setSaving(true);
-    const { error } = await supabase.rpc("complete_placement_test", { _elo: elo });
+    // Legacy endpoint is not in the generated schema; preserve its existing error handling.
+    const completePlacement = supabase.rpc.bind(supabase) as unknown as (
+      name: "complete_placement_test", args: { _elo: number },
+    ) => PromiseLike<{ error: { message: string } | null }>;
+    const { error } = await completePlacement("complete_placement_test", { _elo: elo });
     setSaving(false);
     if (error) toast.error(error.message);
     else {

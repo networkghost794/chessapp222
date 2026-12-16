@@ -126,7 +126,7 @@ export async function savePrivateBotProfiles(
   try {
     await supabase.from("app_settings").upsert({
       key: SETTING_KEY,
-      value: profiles as unknown as Json,
+      value: profiles as unknown as NonNullable<Json>,
       updated_at: new Date().toISOString(),
     });
   } catch (err) {

@@ -25,7 +25,7 @@ export function generateThoughtBreakdown(
         captured?: string;
         color?: string;
       },
-  topMoves: { uci: string; cp?: number; mate?: number }[] = [],
+  topMoves: { uci: string; cp?: number | null; mate?: number | null }[] = [],
 ): ThoughtBreakdown {
   const history = game.history({ verbose: true });
   const lastMove = history.length > 0 ? history[history.length - 1] : null;

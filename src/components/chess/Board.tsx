@@ -225,7 +225,8 @@ export function Board2D({
 
   return (
     <div
-      className="aspect-square w-full mx-auto select-none"
+      className="chess-board-2d aspect-square w-full mx-auto select-none"
+      data-testid="chess-board"
       style={{ maxWidth: "calc(min(80vh, 640px) * var(--board-scale, 1))" }}
     >
       <div
@@ -248,6 +249,7 @@ export function Board2D({
             return (
               <div
                 key={sq}
+                data-testid={`square-${sq}`}
                 onClick={() => handleSquareClick(sq)}
                 className={cn(
                   "relative flex items-center justify-center",

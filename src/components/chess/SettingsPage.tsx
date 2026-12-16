@@ -292,8 +292,8 @@ export function SettingsPage({
   const preview = ["br", "bn", "bb", "bq", "bk", "bb", "bn", "br"];
 
   return (
-    <div className="max-w-4xl mx-auto pt-10 md:pt-16 pb-12 flex flex-col md:flex-row gap-6">
-      <nav className="md:w-52 shrink-0 flex md:flex-col gap-1">
+    <div className="max-w-4xl mx-auto pt-3 lg:pt-16 pb-12 flex flex-col lg:flex-row gap-4 lg:gap-6">
+      <nav className="lg:w-52 min-w-0 shrink-0 flex lg:flex-col gap-1 overflow-x-auto">
         {TABS.map((t) => {
           const Icon = t.icon;
           return (
@@ -301,7 +301,7 @@ export function SettingsPage({
               key={t.key}
               onClick={() => setTab(t.key)}
               className={cn(
-                "flex items-center gap-2 rounded-md px-3 py-2 text-sm text-left transition-colors",
+                "flex shrink-0 items-center gap-2 rounded-md px-3 py-2 text-sm text-left transition-colors",
                 tab === t.key
                   ? "bg-primary/15 text-primary font-medium"
                   : "text-muted-foreground hover:bg-secondary",
@@ -347,7 +347,7 @@ export function SettingsPage({
                 </div>
                 <div>
                   <Label className="text-xs text-muted-foreground">Board</Label>
-                  <div className="mt-2 grid grid-cols-5 gap-2">
+                  <div className="mt-2 grid grid-cols-3 sm:grid-cols-5 gap-2">
                     {BOARD_THEMES.map((b) => (
                       <button
                         key={b.id}
@@ -375,7 +375,7 @@ export function SettingsPage({
                 </div>
                 <div>
                   <Label className="text-xs text-muted-foreground">Pieces</Label>
-                  <div className="mt-2 grid grid-cols-6 gap-2">
+                  <div className="mt-2 grid grid-cols-3 sm:grid-cols-6 gap-2">
                     {PIECE_SETS.map((p) => (
                       <button
                         key={p.id}
@@ -1001,7 +1001,7 @@ export function SettingsPage({
 
               <div>
                 <Label className="text-xs text-muted-foreground font-semibold">Profile Icon</Label>
-                <div className="mt-2 grid grid-cols-9 gap-1.5">
+                <div className="mt-2 grid grid-cols-5 sm:grid-cols-9 gap-1.5">
                   {EMOJIS.map((e) => (
                     <button
                       key={e}

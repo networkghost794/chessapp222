@@ -82,10 +82,10 @@ export function Scene3D(props: Scene3DProps) {
   return (
     <div
       className={cn(
-        "relative w-full mx-auto rounded-xl overflow-hidden border border-border/70 bg-neutral-950 shadow-lg transition-[max-width,height] duration-200",
+        "chess-board-3d relative w-full mx-auto rounded-xl overflow-hidden border border-border/70 bg-neutral-950 shadow-lg transition-[max-width,height] duration-200",
         props.isTheater
-          ? "aspect-[16/9] min-h-[460px] sm:min-h-[560px] lg:min-h-[70vh] max-h-[85vh]"
-          : "aspect-[16/10] min-h-[360px] sm:min-h-[450px] lg:min-h-[520px] max-h-[84vh]",
+          ? "aspect-[16/9] min-h-[280px] sm:min-h-[460px] lg:min-h-[70vh] max-h-[85vh]"
+          : "aspect-[16/10] min-h-[260px] sm:min-h-[450px] lg:min-h-[520px] max-h-[84vh]",
       )}
       style={
         props.isTheater

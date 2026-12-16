@@ -168,9 +168,9 @@ function StudioGate() {
   if (!isOwner) return <StudioUnlockGate />;
 
   return (
-    <div className="min-h-screen w-full bg-background text-foreground">
+    <div className="app-surface min-h-dvh w-full bg-background text-foreground">
       <header className="sticky top-0 z-30 border-b border-border bg-card/80 backdrop-blur">
-        <div className="max-w-[1400px] mx-auto px-4 h-14 flex items-center justify-between">
+        <div className="max-w-[1400px] mx-auto px-3 sm:px-4 min-h-14 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-md bg-warning/15 ring-1 ring-warning/40 grid place-items-center">
               <Crown className="w-4 h-4 text-warning" />
@@ -221,7 +221,7 @@ function StudioGate() {
           </button>
         ))}
       </div>
-      <main className="px-4 pb-10">
+      <main className="app-content min-w-0 px-2 sm:px-4 pb-10">
         <div className={cn("max-w-[1400px] mx-auto mt-4", tab !== "workshop" && "hidden")}>
           <TabErrorBoundary name="Bot Workshop">
             <BotWorkshop

@@ -1,5 +1,5 @@
 import { repertoireMove, aggressiveTacticalMove } from "./repertoire";
-import type { Chess } from "chess.js";
+import { Chess } from "chess.js";
 import { supabase } from "@/integrations/supabase/client";
 import { base64ToBytes, lookupPolyglot, polyglotHash, polyglotMoveToUci } from "./polyglot";
 import { analyseTopMoves, type TopMove } from "./stockfishEngine";
@@ -860,10 +860,11 @@ export async function chooseBotMove(
   _opts?: { openingLine?: string[] | null },
 ): Promise<{
   move: EngineMove;
-  source: "book" | "engine" | "fallback";
+  source: "book" | "repertoire" | "engine" | "fallback";
   topMoves?: TopMove[];
 } | null> {
   const legal = game.moves({ verbose: true }) as VerboseMove[];
+  const uciOf = (m: VerboseMove) => m.from + m.to + (m.promotion ?? "");
   if (legal.length === 0) return null;
 
   // ---------- 1) Polyglot opening book (Direct Theoretical Book Play) ----------
@@ -934,7 +935,6 @@ export async function chooseBotMove(
       console.warn("[botStore] repertoire failed:", e);
     }
   }
-  const uciOf = (m: VerboseMove) => m.from + m.to + (m.promotion ?? "");
   // Strength-aware book preference: stronger bots sharpen toward
   // high-weight book lines; weaker bots spread over a broader range.
   const bookFactor = (m: VerboseMove): number => {
@@ -1016,8 +1016,8 @@ export async function chooseBotMove(
                   topMoves: [
                     {
                       uci: cloudResult.uci,
-                      cp: cloudResult.cp,
-                      mate: cloudResult.mate,
+                      cp: cloudResult.cp ?? null,
+                      mate: cloudResult.mate ?? null,
                     },
                   ],
                 };

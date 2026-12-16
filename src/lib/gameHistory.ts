@@ -104,7 +104,7 @@ export async function syncUserGamesCloud(userId: string, games: GameHistoryEntry
   try {
     await supabase.from("app_settings").upsert({
       key: `user_games_${userId}`,
-      value: games.slice(0, 200) as unknown as Json,
+      value: games.slice(0, 200) as unknown as NonNullable<Json>,
       updated_at: new Date().toISOString(),
     });
   } catch (err) {
@@ -143,7 +143,7 @@ async function appendToPermanentArchive(
 
     await supabase.from("app_settings").upsert({
       key: `permanent_user_games_${userId}`,
-      value: Array.from(byId.values()) as unknown as Json,
+      value: Array.from(byId.values()) as unknown as NonNullable<Json>,
       updated_at: new Date().toISOString(),
     });
   } catch (err) {
@@ -410,7 +410,7 @@ export async function harvestAllHistoricalGames(
       .from("app_settings")
       .upsert({
         key: `permanent_user_games_${userId}`,
-        value: allHarvested as unknown as Json,
+        value: allHarvested as unknown as NonNullable<Json>,
         updated_at: new Date().toISOString(),
       })
       .then(() => {});

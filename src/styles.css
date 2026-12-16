@@ -368,3 +368,54 @@ html[data-event="christmas"] .evt-mode {
   background: linear-gradient(180deg, oklch(0.4 0.08 45) 0 38%, var(--xmas-red) 38%);
   border-color: var(--xmas-gold);
 }
+
+/* Shared device adaptation: keep scrolling inside tables and wide tools, not the page. */
+html, body {
+  min-width: 0;
+  margin: 0;
+}
+.app-surface {
+  min-width: 0;
+  max-width: 100%;
+}
+.app-surface :where(.grid, .flex) > * {
+  min-width: 0;
+}
+.app-content :where(input, textarea, select) {
+  max-width: 100%;
+}
+.app-content :where(.overflow-x-auto, .overflow-auto) {
+  max-width: 100%;
+  overscroll-behavior-x: contain;
+}
+.app-mobile-header {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+.app-content {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+@media (max-width: 1023px) {
+  .app-content header {
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
+  }
+}
+@media (max-width: 767px) {
+  .chess-board-2d {
+    max-width: 100% !important;
+  }
+  .bot-picker-grid {
+    grid-template-columns: repeat(auto-fit, minmax(60px, 1fr)) !important;
+  }
+}
+@media (pointer: coarse) {
+  :where(button, a[role="button"], [role="tab"], [role="combobox"]) {
+    min-height: 44px;
+  }
+  :where(input, select, textarea) {
+    font-size: max(16px, 1em);
+  }
+  .app-content :where(button, a) {
+    touch-action: manipulation;
+  }
+}
