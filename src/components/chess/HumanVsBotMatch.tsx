@@ -407,7 +407,7 @@ export function HumanVsBotMatch({
         />
 
         <Card className="p-3 md:p-4 bg-card min-w-0">
-          <div className="flex items-center justify-between mb-2 gap-2 flex-wrap">
+          <div className="board-toolbar flex items-center justify-between mb-2 gap-2 flex-wrap">
             <div className="text-xs md:text-sm font-medium truncate">{statusText}</div>
             <div className="flex items-center gap-1.5 shrink-0 flex-wrap">
               {pending && (

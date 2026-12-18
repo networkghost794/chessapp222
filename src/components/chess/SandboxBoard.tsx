@@ -121,7 +121,7 @@ export function SandboxBoard({ onBack }: { onBack: () => void }) {
       >
         <section className="space-y-3 min-w-0">
           <Card className="p-4 md:p-5 bg-card min-w-0">
-            <div className="flex items-center justify-between mb-3 gap-2">
+            <div className="board-toolbar flex items-center justify-between mb-3 gap-2">
               <div className="text-sm font-medium truncate">{statusText}</div>
               <div className="flex items-center gap-1.5 shrink-0">
                 <Button variant="ghost" size="sm" onClick={undo} disabled={history.length === 0}>

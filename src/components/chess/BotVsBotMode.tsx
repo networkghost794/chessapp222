@@ -721,7 +721,7 @@ export function BotVsBotMatch({
         <BotHeaderCard bot={flipped ? white : black} sideLabel={flipped ? "White" : "Black"} />
 
         <Card className="evt-card p-3 md:p-4 bg-card min-w-0">
-          <div className="flex items-center justify-between mb-2 gap-2">
+          <div className="board-toolbar flex items-center justify-between mb-2 gap-2">
             <div className="text-xs md:text-sm font-semibold truncate">
               {gameOver
                 ? replayIndex === null

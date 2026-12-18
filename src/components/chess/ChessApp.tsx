@@ -1160,7 +1160,7 @@ function HubView({
               : "max-w-[calc(min(78vh,760px)*var(--board-scale,1))]",
         )}
       >
-        <div className="flex items-center gap-2 mb-2 h-10">
+        <div className="board-toolbar flex items-center gap-2 mb-2 h-10">
           <div className="w-9 h-9 rounded-sm bg-secondary overflow-hidden grid place-items-center">
             {activeBot?.avatar ? (
               <img src={activeBot.avatar} alt="" className="w-full h-full object-cover" />
@@ -1191,17 +1191,17 @@ function HubView({
           isTheater={isTheater}
           onToggleTheater={() => setIsTheater((t) => !t)}
         />
-        <div className="flex items-center gap-2 mt-2 h-10">
-          <div className="w-9 h-9 rounded-sm bg-secondary overflow-hidden grid place-items-center">
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 mt-2 min-h-10">
+          <div className="w-9 h-9 shrink-0 rounded-sm bg-secondary overflow-hidden grid place-items-center">
             {profile?.avatar_url ? (
               <img src={profile.avatar_url} alt="" className="w-full h-full object-cover" />
             ) : (
               <User className="w-4 h-4 text-muted-foreground" />
             )}
           </div>
-          <span className="text-sm font-bold inline-flex items-center gap-1.5">
+          <span className="min-w-0 flex-1 text-sm font-bold inline-flex flex-wrap items-center gap-1.5">
             {profile?.title_badge && <TitleBadge title={profile.title_badge} size="sm" />}
-            {profile?.username ?? "You"}
+            <span className="truncate">{profile?.username ?? "You"}</span>
             {profile && (
               <span className="font-normal text-muted-foreground">({profile.elo_rating})</span>
             )}
@@ -1210,7 +1210,7 @@ function HubView({
             href="https://sites.google.com/view/chess-bot-library"
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-auto text-xs text-muted-foreground hover:text-primary inline-flex items-center gap-1"
+            className="ml-auto shrink-0 whitespace-nowrap text-xs text-muted-foreground hover:text-primary inline-flex items-center gap-1"
           >
             Bot Library <ExternalLink className="w-3 h-3" />
           </a>
@@ -1308,7 +1308,7 @@ function MatchView({
       <section className="space-y-1.5 min-w-0">
         {/* Top: Opponent Bar */}
         {activeBot && (
-          <div className="bg-card/90 py-1 px-2.5 flex items-center justify-between gap-2 rounded-lg border border-border/60">
+          <div className="board-toolbar bg-card/90 py-1 px-2.5 flex items-center justify-between gap-2 rounded-lg border border-border/60">
             <div className="flex items-center gap-2 min-w-0">
               <div className="w-7 h-7 rounded bg-secondary grid place-items-center overflow-hidden shrink-0 ring-1 ring-border">
                 {activeBot.avatar ? (
@@ -1349,7 +1349,7 @@ function MatchView({
 
         {/* Board Card */}
         <Card className="p-2 sm:p-3 bg-card min-w-0">
-          <div className="flex items-center justify-between mb-1.5 px-0.5 gap-2 flex-wrap">
+          <div className="board-toolbar flex items-center justify-between mb-1.5 px-0.5 gap-2 flex-wrap">
             <div className="text-xs font-medium truncate text-muted-foreground">
               {gameStatusText}
             </div>

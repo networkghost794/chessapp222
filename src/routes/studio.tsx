@@ -211,7 +211,7 @@ function StudioGate() {
             key={id}
             onClick={() => setTab(id)}
             className={cn(
-              "h-8 px-3 rounded-md text-xs font-semibold whitespace-nowrap transition-colors",
+              "h-8 shrink-0 px-3 rounded-md text-xs font-semibold whitespace-nowrap transition-colors",
               tab === id
                 ? "bg-warning/15 text-warning ring-1 ring-warning/40"
                 : "text-muted-foreground hover:text-foreground hover:bg-secondary/40",
